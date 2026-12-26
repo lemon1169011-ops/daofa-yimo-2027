@@ -1,0 +1,970 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1"><title>道法公开课｜予予老师</title>
+<style>
+:root {
+  color-scheme: dark;
+  --ink:#f3f7fb; --muted:#b7c6d6; --bg:#0e1a2a; --panel:#17283b;
+  --line:#344a60; --mint:#96edcf; --gold:#ffd080; --accent:#173f41;
+  font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  font-size:clamp(15px, 1.10vw, 21px);
+}
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+body { margin:0; color:var(--ink); background:var(--bg); }
+button,a { -webkit-tap-highlight-color:transparent; }
+button { font:inherit; cursor:pointer; border:1px solid var(--line); background:#1c3045;
+  color:var(--ink); border-radius:.56rem; padding:.48rem .84rem; min-height:2.5rem; font-weight:650; }
+button:hover { background:#2a435a; }
+button:focus-visible,a:focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
+button:disabled { opacity:.38; cursor:default; }
+button[aria-pressed=true] { border-color:var(--mint); color:var(--mint); background:var(--accent); }
+button.primary { background:var(--mint); color:#102733; border-color:var(--mint); }
+button.primary:hover { background:#b9f5e1; }
+a { color:var(--mint); }
+p,h1,h2,ul,ol { margin:0; }
+#app { height:100dvh; display:grid; grid-template-rows:auto auto minmax(0,1fr) auto; overflow:hidden; }
+.top,.bottom { display:flex; align-items:center; justify-content:space-between;
+  gap:.65rem; padding:.58rem clamp(.7rem, 3.7vw, 4.4rem); background:#111f30; }
+.top { border-bottom:1px solid var(--line); }
+.bottom { border-top:1px solid var(--line); }
+.brand { font-weight:750; white-space:nowrap; color:var(--ink); }
+.brand small { color:var(--muted); font-weight:450; margin-left:.7rem; }
+.controls,.actions,.tabs { display:flex; flex-wrap:wrap; align-items:center; gap:.45rem; }
+.method { display:flex; justify-content:center; gap:.5rem; background:#132234; padding:.42rem .75rem; }
+.method span { border:1px solid #334d5f; color:#d8e4ef; border-radius:.45rem;
+  padding:.25rem .7rem; font-size:1rem; font-weight:680; white-space:nowrap; }
+.method span.active { background:var(--accent); border-color:#6fc7ae; color:var(--mint); }
+#stage { overflow:auto; scroll-padding:1rem; }
+article { width:min(100%, 1520px); margin:auto; padding:clamp(.75rem, 2.3vw, 2rem) clamp(.85rem, 4.6vw, 4rem) 1.4rem; }
+.slidehead { margin-bottom:clamp(.6rem, 1.4vw, 1.3rem); }
+.meta { display:flex; align-items:center; flex-wrap:wrap; gap:.55rem; color:var(--mint);
+  font-size:.92rem; font-weight:750; letter-spacing:.05em; margin-bottom:.42rem; }
+.badge { color:var(--gold); border-left:1px solid var(--line); padding-left:.6rem; }
+h1 { font-size:clamp(1.85rem, 3.7vw, 3.85rem); line-height:1.15; letter-spacing:-.035em; }
+.lead { font-size:clamp(1.28rem, 2.65vw, 2.65rem); line-height:1.4; margin:.9rem 0; }
+.question { font-size:clamp(1.32rem, 2.25vw, 2.35rem); line-height:1.52; font-weight:740; }
+.material,.board,.answers,.summary { border:1px solid var(--line); border-radius:.7rem; background:var(--panel);
+  padding:.72rem 1.12rem; margin:.52rem 0; }
+.material { border-left:.25rem solid #6aa79e; font-size:clamp(1.13rem, 1.83vw, 1.85rem); line-height:1.53; }
+.material p+p { margin-top:.35rem; }
+.board { background:#152639; }
+.answers { background:#132d32; border-color:#396760; }
+.summary { line-height:1.5; }
+.summary h2,.answers h2 { font-size:1.05rem; color:var(--mint); margin:0 0 .35rem; }
+.hint,.source { color:var(--muted); font-size:.92rem; line-height:1.4; }
+.hint { margin:.35rem 0; }
+.source { margin-top:.65rem; }
+.source a { color:#bbdccf; text-underline-offset:.2em; }
+.source a + a::before { content:"　"; display:inline; }
+.actions,.tabs { margin:.57rem 0; }
+.stepslist { font-size:clamp(1.1rem, 1.82vw, 1.82rem); line-height:1.47; padding-left:1.42em; }
+.stepslist li+li { margin-top:.3em; }
+em { font-style:normal; color:var(--gold); }
+.metricgrid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.65rem; }
+.metric { background:var(--panel); border:1px solid var(--line); border-radius:.72rem; padding:.65rem .9rem; }
+.metric.highlight { border-color:var(--mint); background:#183639; }
+.metric strong { display:block; color:var(--mint); font-size:clamp(1.55rem, 3.1vw, 3.4rem); line-height:1.16; }
+.metric small { color:var(--muted); }
+.scoreline { font-size:clamp(1.45rem, 3vw, 3.15rem); font-weight:800; color:var(--gold); margin:.25rem 0; }
+.cells { display:flex; gap:.38rem; margin:.5rem 0; }
+.cells span { width:2.2rem; height:.48rem; border-radius:1rem; background:var(--gold); }
+.cells .spent { background:#5d6674; }
+.spot { color:inherit; background:none; min-height:0; font:inherit; padding:0; border:0; border-radius:0;
+  display:inline; text-align:inherit; line-height:inherit; }
+.spot:hover { background:none; text-decoration:underline dotted #8392a3; text-underline-offset:.15em; }
+.spot[aria-pressed=true] { color:#fff0c1; background:none; text-decoration:underline .115em #ffd078; text-underline-offset:.15em; }
+.underline-buttons { margin-top:.65rem; }
+.exam-crop { display:block; width:100%; height:auto; max-height:45vh; object-fit:contain; background:white; border-radius:.45rem; }
+.exam-caption { color:var(--mint); font-weight:720; margin-bottom:.45rem; }
+.compare { display:grid; grid-template-columns:1fr 1fr; gap:.6rem; }
+.compare p { margin:0; font-size:1.1rem; }
+.bottom .center { display:flex; align-items:center; gap:.65rem; color:var(--muted); font-variant-numeric:tabular-nums; }
+.progress { width:clamp(3rem, 12vw, 11rem); background:#293f55; height:.32rem; border-radius:2rem; overflow:hidden; }
+.progress i { display:block; height:100%; background:var(--mint); }
+.timer { white-space:nowrap; color:var(--gold); font-weight:800; font-variant-numeric:tabular-nums; }
+dialog { color:var(--ink); border:1px solid var(--line); border-radius:.85rem; padding:1.15rem; width:min(92vw, 860px);
+  max-height:84dvh; background:#142538; overflow:auto; box-shadow:0 24px 90px #05091399; }
+dialog::backdrop { background:#020914b8; }
+.dialoghead { display:flex; justify-content:space-between; align-items:center; margin-bottom:.6rem; gap:1rem; }
+#dialogcontent section+section { margin-top:1rem; }
+#dialogcontent button.jump { width:100%; display:flex; text-align:left; justify-content:flex-start; gap:.6em; margin:.22rem 0; }
+#dialogcontent .cue { margin:.4rem 0; font-size:1.04rem; line-height:1.5; }
+@media(max-width:760px) {
+  .brand small,.progress { display:none; }
+  .top { flex-wrap:wrap; }
+  .top button,.bottom button { font-size:.9rem; }
+  .method span { font-size:.85rem; padding:.2rem .38rem; }
+  .metricgrid { gap:.36rem; }
+  .metric { padding:.5rem; }
+  .compare { grid-template-columns:1fr; }
+}
+@media(max-height:700px) and (min-width:760px) {
+  article { padding-top:.7rem; }
+  h1 { font-size:clamp(1.85rem, 3.4vw, 3.25rem); }
+  .slidehead { margin-bottom:.55rem; }
+  .material { font-size:1.32rem; }
+  .question { font-size:1.65rem; }
+}
+.top { grid-row:1; }
+.method { grid-row:2; }
+#stage { grid-row:3; }
+.bottom { grid-row:4; }
+
+:root {
+  color-scheme:light;
+  --ink:#172337;
+  --muted:#47576b;
+  --bg:#fff;
+  --panel:#f6f8fc;
+  --line:#d8e0eb;
+  --mint:#123f91;
+  --gold:#183c78;
+  --accent:#e7efff;
+}
+body,.top,.bottom { background:#fff; }
+button { background:#fff; }
+button:hover { background:#edf3ff; }
+button.primary { background:#17458e; color:#fff; border-color:#17458e; }
+button.primary:hover { background:#123875; }
+.method { background:#f4f7fc; border-bottom:1px solid var(--line); }
+.method span { color:var(--ink); border-color:var(--line); }
+.method span.active { border-color:#8aa9db; color:#143b79; }
+h1 { color:#132442; }
+.meta { color:#31598d; }
+.board { background:#f5f8fe; }
+.material { border-left-color:#779bcf; }
+.answers { background:#edf4ff; border-color:#bdd2f0; }
+.summary h2,.answers h2,.source a { color:#18478d; }
+.metric strong { color:#134587; }
+.progress { background:#dde7f6; }
+.progress i { background:#285ba3; }
+.cells span { background:#2d60a9; }
+.cells .spent { background:#cbd3df; }
+dialog { background:#fff; }
+button:focus-visible,a:focus-visible { outline-color:#3664a9; }
+.dialoghead h2 { color:#122b54; }
+.rail-info { display:flex; justify-content:space-between; color:var(--muted); font-size:.86rem; margin:.8rem 0 .25rem; }
+.rail { position:relative; display:flex; align-items:stretch; gap:.65rem; overflow-x:auto; overscroll-behavior-inline:contain;
+  scroll-snap-type:x mandatory; scrollbar-width:thin; scrollbar-color:#6885b1 #eaf0f9; cursor:grab; padding-bottom:.65rem; }
+.rail:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
+.rail.dragging { cursor:grabbing; scroll-snap-type:none; user-select:none; }
+.rail-card { flex:0 0 calc(100% - 1.55rem); min-width:0; scroll-snap-align:start;
+  background:var(--panel); border:1px solid var(--line); border-radius:.7rem; padding:.72rem .9rem; }
+.rail-card h2,.road-grid h2 { color:var(--gold); font-size:clamp(1.12rem,1.8vw,1.7rem); margin:0 0 .45rem; }
+.rail-card .question { margin:0; }
+.rail-card .exam-crop { min-height:2.7rem; }
+.road-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.62rem; }
+.road-grid .question,.road-answer { font-size:clamp(1.04rem,1.75vw,1.72rem); line-height:1.45; }
+.road-answer { color:var(--ink); margin-top:.45rem; }
+.terms strong { font-size:clamp(1.14rem,2.4vw,2.25rem); margin-bottom:.25rem; }
+.terms p { line-height:1.45; }
+#annotatable { cursor:text; user-select:text; }
+#annotatable mark { background:none; color:var(--ink); text-decoration:underline .13em #d64b28; text-underline-offset:.15em; }
+@media(max-width:530px) {
+  .terms { grid-template-columns:1fr; }
+  .road-grid .board { padding:.55rem; }
+}
+
+article.cover { min-height:100%; display:grid; align-items:center; padding-top:1rem; padding-bottom:2rem; }
+.cover-title { max-width:100%; padding-left:clamp(1rem,4.4vw,4rem); border-left:clamp(5px,.65vw,11px) solid #17458e; }
+.cover-series { color:#17458e; font-size:clamp(1rem,1.75vw,1.75rem); font-weight:750; margin-bottom:clamp(.6rem,1.6vw,1.4rem); }
+.cover-title h1 { font-size:clamp(2.4rem,7vw,7rem); line-height:1.1; letter-spacing:-.045em; }
+.cover-title h1 span { text-decoration:underline .085em #8cb2eb; text-underline-offset:.15em; }
+.cover-teacher { color:#47576b; font-size:clamp(1.13rem,1.65vw,1.65rem); margin-top:clamp(1.2rem,2.6vw,2.6rem); }
+.opening-question { font-size:clamp(1rem,1.7vw,1.6rem); margin:0 0 .6rem; }
+.documents { --paper-width:clamp(350px,45vw,530px); display:flex; gap:clamp(14px,2.4vw,40px); overflow-x:auto;
+  overscroll-behavior-inline:contain; scrollbar-width:thin; scrollbar-color:#6885b1 #eaf0f9;
+  padding:.45rem 0 .8rem; cursor:grab; color:#14233a; touch-action:pan-x pan-y; }
+.documents.dragging { cursor:grabbing; user-select:none; }
+.documents:focus-visible { outline:2px solid #3664a9; outline-offset:3px; }
+.paper-document,.document-copy { flex:none; }
+.paper-document header { display:flex; align-items:baseline; gap:.45rem; margin:0 0 .4rem; }
+.paper-document h2,.document-copy h2,.demo-layout section>h2,.demo-step>h2 { font-size:clamp(1.05rem,1.66vw,1.55rem); color:#163d78; }
+.paper-document header span,.paper-document header a { font-size:.85rem; }
+.paper-pages { display:flex; background:#fff; }
+.paper-pages figure { margin:0; flex:none; width:var(--paper-width); position:relative; border-right:1px solid #e4eaf3; }
+.paper-pages figure:first-child { border-left:1px solid #e4eaf3; }
+.paper-pages canvas { display:block; width:100%; height:auto; }
+.paper-pages figure:not(:has(canvas)) { aspect-ratio:.707; background:#f7f9fc; }
+.paper-pages figcaption { padding:.3rem; text-align:center; color:var(--muted); font-size:.84rem; }
+.document-copy { width:clamp(340px,65vw,780px); padding:.3rem 1.2rem; border-left:1px solid #d8e0eb; }
+.document-copy p { margin:.7rem 0; line-height:1.55; font-size:clamp(1.1rem,1.7vw,1.75rem); }
+.document-copy .source { font-size:.9rem; }
+.demo-layout { display:grid; grid-template-columns:minmax(0,2.55fr) minmax(185px,1fr); gap:.85rem; align-items:start; }
+.demo-layout .summary { margin-top:0; }
+.demo-step { margin-top:.9rem; }
+.demo-step .board { font-size:clamp(1.16rem,1.8vw,1.8rem); line-height:1.4; }
+@media(max-width:650px) {
+  .demo-layout { grid-template-columns:1fr; gap:.3rem; }
+  .demo-layout .summary ol { display:grid; grid-template-columns:1fr 1fr; gap:.15rem .6rem; font-size:1rem; }
+  .demo-layout .summary li { margin:0; }
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div class="brand">道法公开课 <small>予予老师 · 2027 郑州一模冲刺</small></div>
+    <div class="controls">
+      <button id="notesButton" title="打开教师提示，会出现在投屏画面">教师提示</button>
+      <button id="tocButton">目录</button>
+      <button id="fullscreen" title="快捷键 F">全屏</button>
+    </div>
+  </header>
+  <div class="method" id="method" aria-label="答题三步" hidden></div>
+  <main id="stage" tabindex="-1"><article id="panel"></article></main>
+  <footer class="bottom" aria-label="翻页">
+    <button id="prev" title="← 或 Page Up">← 上一页</button>
+    <div class="center"><span id="count"></span><div class="progress" aria-hidden="true"><i id="progress"></i></div></div>
+    <button class="primary" id="next" title="→ 或 Page Down">下一页 →</button>
+  </footer>
+  <dialog id="dialog"><header class="dialoghead"><h2 id="dialogtitle"></h2><button id="closedialog" autofocus>关闭</button></header><div id="dialogcontent"></div></dialog>
+</div>
+<noscript>请开启 JavaScript 后重新打开网页。</noscript>
+
+
+<!-- Bundled PDF.js license
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+-->
+<script>
+const scriptNotes = ["", "", "教师提示　阅读提示｜左侧有竖线的段落为口播。浅色「教师提示」包括白板操作、互动、停顿和备用接话。资料出处以可点击链接标注。", "", "", "", "", "教师提示　笑一下，停两秒，看看现场和评论区。下列接话任选一句。", "教师提示　有人说「有点不习惯」　「这么诚实啊。行，给我一道题的时间，咱们做着题就熟了。」", "教师提示　有人问「依依老师呢」　「今天这节道法我来讲。你先听一道题，看看我讲的是不是你平时写大题最头疼的那个地方。」", "教师提示　大家都挺安静　「线上能听见的同学打个1。现场的同学不用打，你们抬个头我就知道了。」", "", "", "教师提示　留十几秒，听两三个回答。下面的分数根据实际回应调整。", "", "", "教师提示　停一下，看看大家的反应。", "", "", "", "", "", "教师提示　课前核对学校或当地正式通知，尤其是三册范围与一模卷面安排。下文沿用备课口径。", "", "教师提示　网页依次放大「60分钟」「70分」「开卷」，下方显示三册范围。点击后，将70分拆成选择题34分和大题36分。", "", "", "", "教师提示　直接讲计算结果。说到「5分」时点击，锁定选择题34分，标出大题目标31分，点亮剩余5格。屏幕放大「4道大题，共可丢5分」。", "", "教师提示　再点击，5格中3格变暗，屏幕显示「还剩2分」「还有3道大题」。停一拍。", "", "", "", "教师提示　做个拿起试卷、低头翻看的动作。", "", "教师提示　换成老师的语气，指一下卷子。停一下，再切回学生的语气。", "", "", "教师提示　停两秒，让学生点头或接话。", "", "", "", "教师提示　有人点头或笑，可以接一句「我看有人已经想起来自己背过哪几句了」。", "", "", "", "教师提示　留几秒。如果学生只答「民主」，就追问「居民具体做了什么？他们的建议后来怎么样了？」", "", "", "教师提示　网页保留原材料，只切换下方的设问。突出「居民参与的角度」和「政府工作的角度」。", "", "", "", "教师提示　停一下，让学生看清两问的区别。", "", "", "", "", "", "", "", "", "", "教师提示　滑动展示真实卷面，标出年份和来源。每张短暂停在一句设问上，例如「可以得出哪些结论」「辨别与分析」「结合一个生活实例」。这里先看问法，正式做题留到后面。「小德与AI」留到后面的辨析环节。", "", "", "", "教师提示　先并排亮出两份资料的标题，再放大通知中关于命题改革的句子。", "", "", "", "教师提示　将「探究性、开放性、综合性」依次放大。", "", "", "", "", "", "", "教师提示　试讲提示｜第一部分原计划约9–11分钟，包含路灯例题互动。该估时从打招呼算到考情收束，不含后面的河南真题示范和正式练习。", "", "", "", "", "", "", "", "", "", "教师提示　课堂网页｜固定显示三步：① 看设问　② 划线翻译　③ 分点作答。本节切到下一种题型时，这三步也留在屏幕侧边。把分值、主体、问法、限定要求列成四个可逐项点亮的标签。先亮题、边画边讲，划完再亮四项小结。", "", "教师提示　课堂网页｜先只亮下列设问和示例，把材料和答案收起。标签暂不展开，保留划线空间。", "", "", "", "", "", "教师提示　等学生答。随口播在题目原句上依次划「新时代的中国」「怎样的中国」「结合国外游客的分享」「联系道德与法治课程内容」「参考示例」「写出两条即可」。", "", "", "教师提示　圈完再亮出四项小结。分值看卷面，本题第（1）问的题干未单列分值，明确要求写两条。主体是新时代的中国。问法是简要说明「怎样的中国」。限定要求是结合游客分享、联系课程内容、参考示例、写两条。", "", "", "教师提示　亮出两位游客的分享要点。第一位看到青山绿水。第二位在博物馆看到文物，还买到了新颖的文创产品。", "", "教师提示　依次圈出「青山绿水」「博物馆文物」「新颖的文创产品」。", "", "", "", "", "", "", "", "", "", "", "", "", "教师提示　备用接话｜如果班里学生熟悉《三角洲行动》，可接下一句。", "", "教师提示　把食堂材料固定在白板上方，四个设问依次亮出。", "", "", "", "", "教师提示　等学生说出「实行以后有什么变化」。", "", "", "教师提示　白板亮出「① 有利于……　② 有利于……」。", "", "", "", "", "教师提示　先亮设问和材料，让学生说出一句「有利于……」，再依次亮参考答句。", "", "", "", "", "", "教师提示　等学生说出「找队伍变短的原因」。", "", "教师提示　白板依次亮出「学校错开用餐时间」「同时到食堂的人减少」「队伍变短」。", "", "", "", "", "", "教师提示　停一下，再亮出正确选项的意思。", "", "", "", "", "", "", "", "教师提示　亮出课堂改编设问。", "", "", "", "", "", "", "教师提示　停一拍，等学生反应，接着收回题意。", "", "", "教师提示　白板亮出「现状＋知识点＋有利于」。", "", "", "", "", "教师提示　白板标明「课堂改问」，并补充练习条件「农村居民收入持续提高，但城乡发展仍存在差距」。", "", "", "", "", "", "", "教师提示　网页并排显示两问。圈「排队影响吃饭」，用箭头把「同时到」与「分开到」连起来。", "", "", "", "", "教师提示　先圈限定角度「共享发展成果」，再圈做法「跨地区协作、共建产业园」。", "", "", "", "", "教师提示　四问讲完，再一起亮出下列四行。", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "教师提示　材料留在白板上，三个设问依次亮出。每次先让学生说题目要他答什么。", "", "", "", "", "", "", "", "", "", "", "", "教师提示　请学生说出自己能做的一个动作。", "", "", "", "", "", "教师提示　白板依次亮出 ① 先判断　② 用知识点分析　③ 写正确做法　④ 一句总结。第四项标明「按题意收束」。", "", "", "", "", "", "", "", "", "", "", "教师提示　亮出班群转发材料，依次请学生判断、找依据、写做法。", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "教师提示　只亮真题第一问，暂时收起材料和参考答案。", "", "教师提示　等学生复述后，再亮材料。", "", "", "", "", ""];
+const canteen = '原来几个年级一起吃午饭，有些同学排到最后，吃饭时间都不够了。后来学校把各年级的用餐时间错开，队伍就短了。';
+const food = [
+  ['学校实行错峰用餐，有什么作用？','实行之后，哪里变好了？','有利于缩短学生的排队时间，让同学们有更充足的用餐时间。'],
+  ['食堂的队伍为什么变短了？','找已经发生的做法，并说清它怎么带来结果。','学校错开用餐时间 → 同时到食堂的人减少 → 队伍变短。'],
+  ['学校为什么有必要调整用餐安排？','差的现状＋知识点＋意义','<strong>差的现状：</strong>几个年级同时到，排队时间长，有些同学吃饭时间不够。<br><strong>知识点：</strong>学校管理应关注学生的实际需要，保障学生身心健康。<br><strong>意义：</strong>调整安排有利于减少等候，让同学们有更充足的用餐时间。'],
+  ['为什么错峰用餐是合理的？','说清这个办法怎么解决眼前的问题。','长队是几个年级同时到造成的。错峰把到达时间分开，能缓解拥堵。']
+];
+const foodTabs = ['意义、作用','成就原因／成功密码','必要性','合理性'];
+const sources = {
+  policy: ['河南省教育厅中考命题改革通知（政务公开转载）','https://public.zhongmu.gov.cn/D37Y/8982613.jhtml'],
+  review: ['2026年河南中考道德与法治试题评析','https://ztc.zzedu.net.cn/lnzzzl/06/34179673.shtml'],
+  henan25: ['2025年河南中考道德与法治第20题第（1）问','https://www.yeyulingfeng.com/wendang/91435537.html'],
+  henan24: ['2024年河南中考道德与法治第3题','https://www.yeyulingfeng.com/wendang/91217381.html'],
+  dengzhou: ['2026年河南邓州一模第20题第（1）问 · 题意转述','https://expo.dwqgbh.cn/news/d9d16d0185275e830ecee89a0f799ffb/index.html'],
+  moon: ['国家航天局转载报道 · 月背采样与采样方式','https://www.cnsa.gov.cn/n6758823/n6758844/n10518102/n10518157/c10548180/content.html'],
+  simulation: ['国家航天局 · 地面模拟采样','https://www.cnsa.gov.cn/n6758823/n6758844/n10518102/n10518147/c10543020/content.html'],
+  law: ['《中华人民共和国刑法》第三十三条 · 主刑种类','https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_890f1333b6284c3cbd2647c4b.html'],
+  youth: ['《中华人民共和国预防未成年人犯罪法》','https://wb.flk.npc.gov.cn/flfg/PDF/9dd139bb19f64da1834dec8180fa653c.pdf']
+};
+const practice = [{
+  source: '2025年河南中考道德与法治第19题 · 8分 · 材料节录',
+  question: '结合材料，联系道德与法治课程内容，对小丁的观点进行辨别与分析。',
+  material: [
+    '小豫离开超市时报警器响起。保安态度蛮横，对他强制搜查，结果证实他没夹带未购买的物品。',
+    '小豫回家后告诉爸爸，并联系超市协商。对方拒不沟通，他将超市及保安诉至法院。',
+    '小丁说：“你在紧急情况下能安全脱身就行了，又没受什么损失，就别再追究了。”'
+  ],
+  answers: [
+    '判断｜小丁的观点错误。紧急情况下先保全自己有道理，事后仍应依法维权。',
+    '分析｜超市保安强制搜查，侵犯小豫的人身自由，损害其人格尊严。“没夹带物品”并不改变强制搜查造成的侵害。',
+    '做法｜小豫先保全自己，事后通过协商、诉讼依法维权。遇到侵害，要敢于并善于依法维护正当权益。'
+  ],
+  guide: [
+    '设问｜评的是小丁的观点。“先安全脱身”和“事后不用追究”分开看。',
+    '材料｜划出“态度蛮横”“强制搜查”“协商”和“诉至法院”。',
+    '知识点｜人身自由、人格尊严、依法维权。请用其中一个知识点，把第一点说完整。'
+  ]
+},{
+  source: '2024年河南中考道德与法治第19题 · 8分 · 材料节录',
+  question: '结合材料，联系所学道德与法治课程内容，对小刚的观点进行辨别与分析。',
+  material: [
+    '小刚在网上多次散布同学小德的隐私。小德和家长要求他停止侵害并赔礼道歉，小刚不予理睬。',
+    '小刚说：“我是中华人民共和国公民，我有上网发表言论的自由。我是未成年人，国家法律给予我特殊保护，就算违法我也不用承担责任。”'
+  ],
+  answers: [
+    '判断｜小刚的观点片面。公民享有言论自由，未成年人也依法受到保护。认为未成年人违法不用承担责任是错误的。',
+    '分析｜行使言论自由不得侵害他人合法权利。小刚散布隐私，侵犯了小德的隐私权。未成年人受到法律保护，同时也应依法承担相应责任。',
+    '做法｜尊重他人隐私，停止传播并依法承担相应责任。增强法治观念，坚持权利与义务相统一。'
+  ]
+}];
+const slides = [
+  { title:'一模冲刺｜道法大题怎么答到点子上', kind:'cover', notes:[5,21] },
+  { title:'65 分，怎么拿？', kind:'score', notes:[22,32] },
+  { title:'同一段材料，换个角度', kind:'road', badge:'课堂例题',
+    material:'在小区改造中，政府把居民提出的加装路灯建议纳入了改造方案。',
+    labels:['居民角度','政府角度'],
+    items:[
+      ['从<em>居民参与小区改造</em>的角度看，这句话体现了什么？','居民提了什么？建议后来怎么样了？','居民积极参与民主生活，通过提出建议参与民主决策。'],
+      ['从<em>政府工作</em>的角度看，把居民的建议纳入改造方案，体现了什么？','政府听到了什么？又做了什么？','政府回应群众的实际需求，坚持为人民服务。']
+    ], notes:[46,61] },
+  { title:'从河南试卷看命题趋势', kind:'policy', notes:[62,80] },
+  { title:'一起做一道河南真题', step:0, kind:'demo', refs:['henan25'], notes:[88,116] },
+  { title:'先看食堂这个例子', step:0, kind:'food', foodIndex:0, notes:[117,131] },
+  { title:'生态环境法典施行有什么意义？', step:2, badge:'郑州适应性测试 · 材料节录',
+    source:'2026年郑州市初中毕业年级适应性测试道德与法治第20题第（1）问 · 6分',
+    material:'生态环境法典针对群众身边的生态环境问题作出细化规定，将绿色低碳发展独立成编，为严格执法、精准治污提供法治保障。',
+    question:'结合材料，联系道德与法治课程内容，谈谈生态环境法典颁布施行的意义。',
+    sequence:['有利于依法加强生态环境保护和治理。','有利于推动公众践行绿色低碳的生活方式。','有利于规范执法、精准治污，改善群众身边的生态环境。'],
+    note:'请学生找出材料中三个做法，说清每个做法会带来怎样的积极变化。' },
+  { title:'「借鉴意义」怎么写？', step:0, badge:'课堂例题', material:'小明边走边看手机，踩到香蕉皮摔了一跤。',
+    question:'这件事给你什么借鉴？',
+    sequence:['先问谁来借鉴，再想什么做法值得学，最后说自己怎么用。','走路时收起手机、注意看路，看到杂物及时避让。'], notes:[194,201] },
+  { title:'已经做了，还是接下来能做？', step:0, kind:'switch', badge:'课堂例题',
+    material:'隔壁班在教室里放了个草稿纸盒。只用过一面的纸放进去，大家需要时拿来打草稿。一个月下来，他们班用的新纸少了。',
+    labels:['经验','借鉴','启示'], items:[
+      ['隔壁班有什么经验？','说他们已经做过的事。','集中收集单面用过的纸，留作草稿，减少新纸使用。'],
+      ['我们班可以怎么借鉴？','说我们接下来能做的事。','我们班可以设草稿纸盒，集中收集并重复使用单面用过的纸。'],
+      ['这件事给你什么启示？','看题目要求的是认识、行动，还是两者。','认识：节约资源可以从小事做起。行动：尽量双面用纸，把还能用的纸留作草稿。']
+    ], notes:[202,211] },
+  { title:'食堂例子｜做法题先看谁来做', step:0, kind:'switch', badge:'课堂例题',
+    material:canteen, labels:['学校','学生'], items:[
+      ['食堂还有点挤。<em>学校</em>可以怎么做？','想学校能组织什么。','按年级安排用餐时间，组织人员引导学生排队。'],
+      ['食堂还有点挤。<em>作为学生</em>，你能做什么？','说一个你自己能做到的动作。','按本年级安排的时段用餐，排队时听从现场引导。']
+    ], notes:[212,220] },
+  { title:'回到同一段食堂材料', step:0, kind:'food', foodIndex:1, notes:[138,146] },
+  { title:'农村居民为什么增收？', step:2, badge:'中考真题 · 选择题讲解', refs:['henan24'],
+    material:'图表显示农村居民人均可支配收入增长。',
+    question:'「三农」问题关系国计民生。这句话能解释收入是怎么增加的吗？',
+    sequence:['党和国家坚持让人民群众共享改革发展成果。','广大农民群众发扬艰苦奋斗精神、苦干实干。'], notes:[147,150] },
+  { title:'从做法找「成功密码」', step:2, badge:'地方模拟 · 题意转述', refs:['dengzhou'],
+    material:'余村封山护林，发展生态旅游，引进绿色产业。村民也参与护林和垃圾分类。',
+    question:'余村的变化给建设美丽乡村提供了哪些成功密码？',
+    sequence:['走绿色发展道路，推动产业转型。','发挥村民在乡村建设中的作用。'], notes:[151,152] },
+  { title:'嫦娥六号如何完成月背采样？', step:1, badge:'课堂改问', refs:['moon','simulation'],
+    material:'月背采样面临通信时间有限等难题。科研人员采用快速智能采样技术，设计钻具钻取和机械臂表取两种办法，地面团队还模拟采样。',
+    question:'嫦娥六号为什么能够完成月背采样任务？',
+    sequence:['科研团队围绕月背采样难题开展技术攻关，创新采样方式，并通过地面模拟为实际操作提供支持。'], notes:[153,159] },
+  { title:'食堂为什么有必要调整？', step:0, kind:'food', foodIndex:2, notes:[160,169] },
+  { title:'继续问乡村振兴', step:2, badge:'课堂改问 · 另补练习条件', refs:['henan24'],
+    material:'农村居民收入持续提高，但城乡发展仍存在差距。',
+    question:'我国为什么还要推进乡村振兴？', sequence:[
+      '差的现状｜城乡发展仍有差距，农村居民还有进一步改善生活的需要。',
+      '知识点｜坚持以人民为中心的发展思想，让人民群众共享发展成果。',
+      '意义｜有利于促进城乡协调发展，缩小城乡发展差距，推动共同富裕。'
+    ], notes:[170,175] },
+  { title:'错峰这个办法为什么合适？', step:0, kind:'food', foodIndex:3, notes:[176,180] },
+  { title:'用司法建议防范校园欺凌，为什么合理？', step:1, badge:'课堂改问',
+    source:'材料节录自2026年河南中考道德与法治第20题第（1）问',
+    material:'学生李某受到欺凌。法院在保障其合法权益的同时，向学校制发司法建议，推动整改，并就防范学生欺凌提供指导。',
+    question:'从保护未成年人合法权益的角度看，法院向学校制发司法建议为什么合理？',
+    sequence:['法院通过司法建议促使学校发现并整改管理问题，完善防欺凌措施，从而把保护未成年人合法权益的要求落实到校园中。'],
+    note:'先圈限定角度，再把司法建议、学校整改和权益保护连成一条因果链。' },
+  { title:'同一材料，四种问法', step:0, lead:'先把题目用自己的话说一遍。', sequence:food.map((entry,i)=>foodTabs[i]+'｜'+entry[1]), all:true, notes:[188,193] },
+  { title:'评析题，判断之后还要写什么？', step:0, sequence:[
+    '先判断｜评的是观点、做法，还是行为？',
+    '用知识点分析｜有两层观点，就把两层说清楚。',
+    '写正确做法｜给出具体、能做到的行动。',
+    '一句总结｜按题意收束。'
+  ], refs:['law','youth'], notes:[221,232] },
+  { title:'班群消息，能直接转吗？', step:2, badge:'课堂例题',
+    material:'小明说：「班群里转发消息能让大家早点知道。只要是同学发的，我就可以直接转。」',
+    question:'请你评析他的观点。', sequence:[
+      '判断｜前半句有一定道理，后半句过于绝对，观点片面。',
+      '分析｜转发能加快信息传播。未经核实就转发，也可能传播不实信息。',
+      '做法｜先核对来源，确认信息可靠，再决定要不要转发。'
+    ], notes:[233,238] },
+  { title:'小德与 AI', step:1, badge:'中考真题 · 材料节录',
+    source:'2026年河南中考道德与法治第19题 · 8分',
+    material:'学校要求提交原创时事述评。小德让 AI 查找时事与分析启示，指出 AI 建议中的问题并补充自己的认识，最后打算直接拿 AI 生成的作品参赛。',
+    question:'联系所学道德与法治课程内容，对小德与 AI 对话过程进行辨别与分析。',
+    sequence:['肯定｜借助工具查阅资料，能指出回答中的问题，体现独立思考。','辨析｜直接提交生成作品有违原创要求和诚信原则。','做法｜核实信息、独立分析和写作，让 AI 辅助学习。'],
+    note:'留到评析环节再亮这道题。请学生分别找出值得肯定的做法和不妥的做法。' },
+  { title:'演讲稿、倡议书、标语', step:0, kind:'switch', badge:'课堂例题',
+    material:'学校开展宪法学习与宣传活动。',
+    labels:['演讲稿','倡议书','标语'], items:[
+      ['面向同学作一次宪法主题演讲，正文怎么写？','按听众打招呼，再点题。','从材料选一件事，用知识点解释它说明什么、我们可以怎么做。按要求确定写全文还是一段。'],
+      ['给同学们写一份学习宪法的倡议书。','先说号召谁、为什么发起。','倡议参加宪法学习活动、了解基本权利和义务、自觉遵守宪法法律。完整格式按要求补落款、日期。宣讲提纲则分条写要点。'],
+      ['为宪法宣传写一句标语。','带上主题词，核对字数和格式。','弘扬宪法精神，维护宪法权威。']
+    ], notes:[239,244] },
+  { title:'动笔前，先说清题目问什么', step:0, kind:'practice', exercise:0, mode:'preview', notes:[245,256] },
+  { title:'第一题 · 学生先写', practiceStart:true, step:null, kind:'practice', exercise:0, mode:'write' },
+  { title:'第一题 · 老师讲题', step:null, kind:'practice', exercise:0, mode:'teach' },
+  { title:'第一题 · 对答案，现场改一处', step:2, kind:'practice', exercise:0, mode:'check' },
+  { title:'第二题 · 独立作答', step:null, kind:'practice', exercise:1, mode:'write' },
+  { title:'第二题 · 核对要点', step:2, kind:'practice', exercise:1, mode:'check' },
+  { title:'问答与收课', step:null, kind:'close' }
+];
+let pdfSource, paperPages;
+function loadPaper() {
+  if (paperPages) return paperPages;
+  pdfSource = new URL('./exam.pdf', document.baseURI);
+  paperPages = (async()=>{
+    const pdfjs = await import('./pdf.mjs');
+    pdfjs.GlobalWorkerOptions.workerSrc = new URL('./pdf-worker.mjs', document.baseURI).href;
+    const pdf = await pdfjs.getDocument({url:pdfSource.href,isEvalSupported:false}).promise;
+    const spreads = await Promise.all([pdf.getPage(1),pdf.getPage(2)]);
+    return Promise.all(spreads.flatMap(spread=>Array.from({length:3},async (_,column)=>{
+      const viewport = spread.getViewport({scale:1.65});
+      const pageWidth = viewport.width/3;
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.ceil(pageWidth);
+      canvas.height = Math.ceil(viewport.height);
+      await spread.render({canvas,viewport,transform:[1,0,0,1,-column*pageWidth,0]}).promise;
+      return canvas;
+    })));
+  })();
+  return paperPages;
+}
+
+function bindDocuments(state) {
+  const strip = panel.querySelector('.documents');
+  const link = $('originalPdf');
+  const error = $('paperError');
+  loadPaper().then(pages=>{
+    if (!strip.isConnected) return;
+    const placeholders = strip.querySelectorAll('figure');
+    pages.forEach((canvas,i)=>placeholders[i].prepend(canvas));
+  }).catch(()=>{
+    if (strip.isConnected) error.hidden = false;
+  });
+  if (!state.pdfUrl) state.pdfUrl = pdfSource.href;
+  link.href = state.pdfUrl;
+
+  strip.scrollLeft = state.documentsX;
+  strip.addEventListener('scroll',()=>{state.documentsX = strip.scrollLeft;},{passive:true});
+  strip.addEventListener('wheel',event=>{
+    if (!event.shiftKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+    event.preventDefault();
+    strip.scrollLeft += event.deltaY;
+  },{passive:false});
+
+  let drag;
+  strip.addEventListener('pointerdown',event=>{
+    if (event.pointerType !== 'mouse' || event.button !== 0 || event.target.closest('a')) return;
+    drag = {id:event.pointerId,x:event.clientX,left:strip.scrollLeft,moved:false};
+  });
+  strip.addEventListener('pointermove',event=>{
+    if (!drag || event.pointerId !== drag.id) return;
+    if (event.buttons === 0) { drag = null; return; }
+    const distance = event.clientX-drag.x;
+    if (!drag.moved && Math.abs(distance) < 5) return;
+    if (!drag.moved) {
+      drag.moved = true;
+      strip.setPointerCapture(event.pointerId);
+      strip.classList.add('dragging');
+      window.getSelection()?.removeAllRanges();
+    }
+    strip.scrollLeft = drag.left-distance;
+  });
+  const end = () => { drag = null; strip.classList.remove('dragging'); };
+  strip.addEventListener('pointerup',end);
+  strip.addEventListener('pointercancel',end);
+}
+const $ = id => document.getElementById(id);
+const methods = ['看设问','划线翻译','分点作答'];
+let index = 0;
+const firstPractice = slides.findIndex(slide=>slide.practiceStart);
+const firstDemo = slides.findIndex(slide=>slide.kind === 'demo');
+const states = slides.map(slide => ({
+  tab:slide.foodIndex ?? 0, documentsX:0, stage:0, reveal:0, compare:false, markup:'',
+  material:slide.mode !== 'preview'
+}));
+const panel = $('panel');
+const stageView = $('stage');
+const simple = (action,text,attrs='') => `<button data-do="${action}" ${attrs}>${text}</button>`;
+const control = (action,text,expanded) => simple(action,text,`aria-expanded="${expanded}"`);
+const sourceBlock = s => {
+  const links = (s.refs ?? []).map(key => {
+    const [label,url] = sources[key];
+    return `<a target="_blank" rel="noopener noreferrer" href="${url}">${label}</a>`;
+  }).join('');
+  return s.source || links ? `<p class="source">${s.source ?? ''}${links}</p>` : '';
+};
+const list = items => `<ol class="stepslist">${items.map(item=>`<li>${item}</li>`).join('')}</ol>`;
+const material = (text, label='材料') => `<div class="material" aria-label="${label}">${Array.isArray(text) ? text.map(line=>`<p>${line}</p>`).join('') : text}</div>`;
+const question = text => `<div class="question board">${text}</div>`;
+const answerBox = (items,title='参考答句') => `<section class="answers" data-reveal><h2>${title}</h2>${list(items)}</section>`;
+
+function answerSequence(items,state,title='板书') {
+  return `<div class="actions">${control('toggle',state.reveal ? '收起'+title : '亮出'+title,Boolean(state.reveal))}</div>
+    ${state.reveal ? answerBox(items,title) : ''}`;
+}
+const checklist = ['分值','主体（题目在问谁）','问法','限定要求'];
+
+function rail(cards,label,start=0) {
+  return `<div class="rail-info"><span>左右滑动</span><span class="rail-position">${start+1} / ${cards.length}</span></div>
+    <div class="rail" data-start="${start}" tabindex="0" role="region" aria-label="${label}">${cards.map(([heading,html])=>
+      `<section class="rail-card"><h2>${heading}</h2>${html}</section>`).join('')}</div>`;
+}
+
+function switchView(slide,state) {
+  const isFood = slide.kind === 'food';
+  const labels = isFood ? foodTabs : slide.labels;
+  const items = isFood ? food : slide.items;
+  return `${material(isFood ? canteen : slide.material)}${rail(items.map(([ask,hint,answer],i)=>[
+    labels[i], `${question(ask)}${state.reveal ? answerBox([answer],hint) : ''}`
+  ]),'滑动切换设问',state.tab)}
+    <div class="actions">${control('toggle',state.reveal ? '收起讲解' : '亮出讲解',Boolean(state.reveal))}
+    ${isFood && slide.foodIndex === 3 ? control('compare',state.compare ? '收起两问对比' : '对比必要性与合理性',state.compare) : ''}</div>
+    ${state.compare ? '<div class="compare" data-reveal><p class="board"><strong>必要性</strong><br>差的现状＋知识点＋意义</p><p class="board"><strong>合理性</strong><br>同时到 → 分开到 → 缓解拥堵</p></div>' : ''}`;
+}
+
+function road(slide,state) {
+  const cards = slide.items.map(([ask,hint,answer],i)=>`<section class="board">
+    <h2>${slide.labels[i]}</h2><p class="question">${ask}</p>
+    ${state.reveal ? `<p class="hint">${hint}</p><p class="road-answer">${answer}</p>` : ''}</section>`).join('');
+  return `${material(slide.material)}<div class="road-grid" ${state.reveal ? 'data-reveal' : ''}>${cards}</div>
+    <div class="actions">${control('toggle',state.reveal ? '收起两问讲解' : '亮出两问讲解',Boolean(state.reveal))}</div>`;
+}
+
+function score(state) {
+  const labels = [['60 分钟','考试时长'],['70 分','试卷总分'],['开卷','考试方式']];
+  const result = (headline,details,spent) => `<div class="scoreline">${headline}</div>
+    <div class="cells" aria-hidden="true">${Array.from({length:5},(_,i)=>`<span class="${i < spent ? 'spent' : ''}"></span>`).join('')}</div>
+    <p class="hint">${details}</p>`;
+  return `<p class="opening-question">你最近一次道法考了多少分？</p><div class="metricgrid">${labels.map(([main,sub])=>`<div class="metric"><strong>${main}</strong><small>${sub}</small></div>`).join('')}</div>
+    <p class="hint">备课范围　八年级上册、八年级下册、九年级上册</p>
+    <div class="board question">17 道选择题 <em>34 分</em>　＋　4 道大题 <em>36 分</em></div>
+    ${rail([
+      ['目标 65 分', '<p class="question">选择题全对 34 分 ＋ 大题拿 31 分 ＝ 65 分</p>'],
+      ['四道大题一起算',result('大题可丢 5 分','四道大题共可丢 5 分。',0)],
+      ['如果第一道大题扣了 3 分',result('还剩 2 分','还有 3 道大题。',3)]
+    ],'滑动查看丢分计算',state.tab)}`;
+}
+
+function policy(state) {
+  const lines = [
+    ['探究性','用材料中的证据解释你对新问题的判断。'],
+    ['开放性','可以从不同角度作答，每一点都要有依据。'],
+    ['综合性','一道题可能用到多个单元的知识。']
+  ];
+  const link = key => sourceBlock({refs:[key]});
+  return `<p class="hint">横向连续拖动，可从整份试卷滑到改革通知和试题评析。</p>
+    <div class="documents" tabindex="0" role="region" aria-label="完整试卷、改革通知、试题评析">
+      <section class="paper-document">
+        <header><h2>2026 年河南中考道德与法治试卷</h2><span>教用汇编 · 含参考答案</span> <a id="originalPdf" download="2026年河南中考道德与法治试卷（教用版）.pdf">下载原 PDF</a></header>
+        <div class="paper-pages">${Array.from({length:6},(_,i)=>`<figure aria-label="第 ${i+1} 页"><figcaption>第 ${i+1} 页</figcaption></figure>`).join('')}</div>
+        <p class="hint" id="paperError" hidden>浏览器无法内嵌显示试卷。可使用上方「下载原 PDF」打开完整版。</p>
+      </section>
+      <section class="document-copy"><h2>河南省教育厅中考命题改革通知</h2><p>《关于调整部分初中学业水平考试组织方式的通知》</p>
+        <p>从 2027 年起，各学科依据 2022 年版义务教育课程标准命题，增强试题的<strong>探究性、开放性、综合性</strong>。减少机械训练类内容，重视在具体情境中运用知识分析和解决问题。</p>
+        ${link('policy')}</section>
+      <section class="document-copy"><h2>2026 年河南中考道法试题评析</h2><p>评析提到，第 21 题以大单元教学为情境，要求学生联系不同单元的道法知识，并调动语文、心理等方面的能力完成任务。</p>
+        <p>做题时，先读情境与任务，找出材料依据，再选用对应知识作答。</p>${link('review')}</section>
+    </div>
+    <div class="actions">${control('toggle',state.reveal ? '收起三个词' : '亮出三个词',Boolean(state.reveal))}</div>
+    ${state.reveal ? `<div class="metricgrid terms" data-reveal>${lines.map(([term,meaning])=>`<div class="metric"><strong>${term}</strong><p>${meaning}</p></div>`).join('')}</div>` : ''}`;
+}
+
+function demo(state) {
+  const ask = '结合国外游客的分享，联系道德与法治课程内容，参考示例简要说明新时代的中国是怎样的中国。（4 分。写出两条即可）';
+  const example = '示例：新时代的中国是创新的中国，中国深入实施科教兴国战略、人才强国战略、创新驱动发展战略。';
+  return `<div class="demo-layout"><section><h2>第一步｜看设问</h2>
+    <div class="question board" id="annotatable">${state.markup || ask}</div>
+    <p class="hint">${example}</p><p class="hint">拖选题干文字可划线。</p>
+    ${state.markup ? simple('clear','清除划线') : ''}
+    </section><aside class="summary"><h2>审题四项</h2>${list(checklist)}</aside></div>
+    ${state.stage >= 1 ? `<section class="summary" data-reveal><h2>审题小结</h2>${list([
+      '分值｜4 分。','主体｜新时代的中国。','问法｜简要说明「怎样的中国」。',
+      '限定要求｜结合游客分享，联系课程内容，参考示例，写两条。'
+    ])}</section>` : ''}
+    ${state.stage >= 2 ? `<section class="demo-step" data-reveal><h2>第二步｜划线翻译</h2>
+      ${material(['游客乙看到青山绿水。','游客丙在博物馆看到文物，还买到新颖的文创产品。'],'游客分享 · 课堂简述')}
+      <p class="board">青山绿水 → 绿色发展、生态文明<br>博物馆文创 → 中华优秀传统文化创新发展</p></section>` : ''}
+    ${state.stage >= 3 ? answerBox([
+      '新时代的中国是美丽的中国。游客看到青山绿水，这体现了我国坚持绿色发展理念，推进生态文明建设。',
+      '新时代的中国是文化繁荣的中国。博物馆把传统文化融入文创产品，体现了我国推动中华优秀传统文化创新发展。'
+    ],'第三步｜分点作答') : ''}
+    <div class="actions">
+      ${state.stage < 3 ? simple('demoNext',['亮出审题小结','亮出材料与翻译','亮出分点作答'][state.stage],'class="primary"') : ''}
+      ${state.stage ? simple('demoBack','收起上一步') : ''}
+    </div>`;
+
+}
+
+function practiceView(slide,state) {
+  const item = practice[slide.exercise];
+  const mode = slide.mode;
+  const hint = {
+    preview:'先用自己的话复述：题目让我评谁？要结合什么？',
+    write:slide.exercise === 0 ? '先写出第一点，再按设问分点完成。' : '独立走完三步，把判断和理由写完整。',
+    teach:'请一位同学读出第一点，再一起回到题目和材料。',
+    check:slide.exercise === 0 ? '对照自己的答案，补一层理由，或者重写没答准的一点。' : '重点核对：未成年人依法受到保护，违法仍需依法承担相应责任。'
+  }[mode];
+  return `${question(item.question)}${state.material ? material(item.material) : ''}
+    ${mode === 'preview' ? `<div class="actions">${control('material',state.material ? '收起材料' : '亮出材料',state.material)}</div>` : ''}
+    ${mode === 'check' && slide.exercise === 1 && !state.reveal ? '' : `<p class="hint">${hint}</p>`}
+    ${mode === 'teach' ? answerSequence(item.guide,state,'讲题提纲') : ''}
+    ${mode === 'check' ? `<div class="actions">${control('toggle',state.reveal ? '收起参考答案' : '显示参考答案',Boolean(state.reveal))}</div>
+      ${state.reveal ? answerBox(item.answers,slide.exercise === 0 ? '参考答案' : '参考要点') : ''}` : ''}
+    <p class="source">${item.source}</p>`;
+}
+
+function body(slide,state) {
+  switch (slide.kind) {
+    case 'score': return score(state);
+    case 'switch':
+    case 'food': return switchView(slide,state);
+    case 'road': return road(slide,state);
+    case 'policy': return policy(state);
+    case 'demo': return demo(state);
+    case 'practice': return practiceView(slide,state);
+    case 'close': return '<div class="lead">现场、线上各收一个问题。</div><div class="board question">先看题目问什么，再决定答案怎么写。</div>';
+    default:
+      return `${slide.lead ? `<p class="lead">${slide.lead}</p>` : ''}${slide.material ? material(slide.material) : ''}
+        ${slide.question ? question(slide.question) : ''}${slide.sequence ? answerSequence(slide.sequence,state) : ''}`;
+  }
+}
+
+function render(reset=false) {
+  const slide = slides[index];
+  const state = states[index];
+  const method = $('method');
+  method.hidden = index < firstDemo;
+  const active = slide.kind === 'demo' ? Math.max(0,state.stage-1) : slide.step;
+  method.innerHTML = methods.map((label,i)=>`<span class="${i === active ? 'active' : ''}">${i+1} ${label}</span>`).join('');
+  panel.classList.toggle('cover',slide.kind === 'cover');
+  panel.innerHTML = slide.kind === 'cover'
+    ? '<header class="cover-title"><p class="cover-series">2027 郑州一模冲刺</p><h1>道法大题<br>怎么答到<span>点子上</span>？</h1><p class="cover-teacher">予予老师</p></header>'
+    : `<header class="slidehead">${slide.badge ? `<div class="meta">${slide.badge}</div>` : ''}
+        <h1>${slide.title}</h1></header>${body(slide,state)}${sourceBlock(slide)}`;
+  $('prev').disabled = index === 0;
+  $('next').disabled = index === slides.length-1;
+  $('count').textContent = `${index+1} / ${slides.length}`;
+  $('progress').style.width = `${(index+1)/slides.length*100}%`;
+  $('notesButton').hidden = !slide.notes && !slide.note;
+  bindRail(state);
+  if (slide.kind === 'policy') bindDocuments(state);
+  if (slide.kind === 'demo') bindAnnotations(state);
+  if (reset) stageView.scrollTop = 0;
+}
+
+function go(to) {
+  if (to < 0 || to >= slides.length || to === index) return;
+  index = to;
+  if (slides[index].kind === 'practice' && slides[index].mode === 'check') states[index].reveal = 0;
+  render(true);
+  stageView.focus({preventScroll:true});
+}
+
+panel.addEventListener('click',event=>{
+  const button = event.target.closest('button[data-do]');
+  if (!button) return;
+  const { do:action, value } = button.dataset;
+  const slide = slides[index], state = states[index];
+  switch (action) {
+    case 'toggle': state.reveal = state.reveal ? 0 : 1; break;
+    case 'compare': state.compare = !state.compare; break;
+    case 'material': state.material = !state.material; break;
+    case 'demoNext': state.stage++; break;
+    case 'demoBack': state.stage--; break;
+    case 'clear': state.markup = ''; break;
+  }
+  const oldScroll = stageView.scrollTop;
+  const focusSelector = `button[data-do="${action}"]${value === undefined ? '' : `[data-value="${value}"]`}`;
+  render();
+  stageView.scrollTop = oldScroll;
+  (panel.querySelector(focusSelector) ?? stageView).focus({preventScroll:true});
+  if (['toggle','compare','demoNext'].includes(action)) {
+    const last = Array.from(panel.querySelectorAll('[data-reveal]')).at(-1);
+    if (last && last.getBoundingClientRect().bottom > stageView.getBoundingClientRect().bottom) {
+      last.scrollIntoView({block:'nearest'});
+    }
+  }
+});
+
+const dialog = $('dialog');
+function showDialog(title,html) {
+  $('dialogtitle').textContent = title;
+  $('dialogcontent').innerHTML = html;
+  dialog.showModal();
+}
+$('tocButton').onclick = () => {
+  const item = s => `<button class="jump" data-slide="${slides.indexOf(s)}" ${slides.indexOf(s) === index ? 'aria-current="page"' : ''}><strong>${s.title}</strong></button>`;
+  showDialog('课堂目录',`<p class="hint">← / → 或 Page Up / Page Down 翻页，F 切换全屏。</p>
+    <section><h3>讲解</h3>${slides.slice(0,firstPractice).map(item).join('')}</section>
+    <section><h3>练习与问答</h3>${slides.slice(firstPractice).map(item).join('')}</section>`);
+};
+$('notesButton').onclick = () => {
+  const s = slides[index];
+  const notes = s.note ? [s.note] : s.notes ? scriptNotes.slice(s.notes[0]-1,s.notes[1]).filter(line=>line.startsWith('教师提示') && !line.includes('试讲提示')).map(line=>line.replace(/^教师提示\s*/u,'')) : [];
+  showDialog(s.title+' · 教师提示', (notes.length ? notes : ['请学生先读设问，再按课堂节奏亮出板书。']).map(line=>`<p class="cue">${line}</p>`).join(''));
+};
+$('dialogcontent').onclick = event => {
+  const item = event.target.closest('[data-slide]');
+  if (item) { dialog.close(); go(Number(item.dataset.slide)); }
+};
+$('closedialog').onclick = ()=>dialog.close();
+$('prev').onclick = ()=>go(index-1);
+$('next').onclick = ()=>go(index+1);
+async function fullscreen() {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  } catch {
+    showDialog('浏览器全屏','<p>请在浏览器菜单选择「进入全屏」。</p>');
+  }
+}
+$('fullscreen').onclick = fullscreen;
+document.addEventListener('fullscreenchange',()=>{
+  $('fullscreen').textContent = document.fullscreenElement ? '退出全屏' : '全屏';
+});
+document.addEventListener('keydown',event=>{
+  if (dialog.open || event.altKey || event.ctrlKey || event.metaKey || event.repeat ||
+      event.target.closest('input, textarea, select, [contenteditable]')) return;
+  if (event.target.closest('.rail,.documents') && ['ArrowLeft','ArrowRight'].includes(event.key)) return;
+  if (['ArrowLeft','ArrowRight','PageUp','PageDown','Home','End'].includes(event.key)) {
+    event.preventDefault();
+    if (event.key === 'Home') go(0);
+    else if (event.key === 'End') go(slides.length-1);
+    else go(index+(['ArrowRight','PageDown'].includes(event.key) ? 1 : -1));
+  }
+  if (event.key.toLowerCase() === 'f') fullscreen();
+});
+function bindRail(state) {
+  const strip = panel.querySelector('.rail');
+  if (!strip) return;
+  const cards = Array.from(strip.children);
+  const offset = card => card.offsetLeft - cards[0].offsetLeft;
+  const position = panel.querySelector('.rail-position');
+  strip.scrollLeft = offset(cards[state.tab]);
+
+  strip.addEventListener('scroll',()=>{
+    const distance = i => Math.abs(offset(cards[i])-strip.scrollLeft);
+    state.tab = cards.reduce((nearest,_,i)=>distance(i) < distance(nearest) ? i : nearest,0);
+    position.textContent = `${state.tab+1} / ${cards.length}`;
+  });
+  strip.addEventListener('keydown',event=>{
+    if (!['ArrowLeft','ArrowRight'].includes(event.key) || event.target !== strip) return;
+    event.preventDefault();
+    const next = Math.max(0,Math.min(cards.length-1,state.tab + (event.key === 'ArrowRight' ? 1:-1)));
+    strip.scrollTo({left:offset(cards[next]),behavior:'smooth'});
+  });
+  strip.addEventListener('wheel',event=>{
+    if (!event.shiftKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+    event.preventDefault();
+    strip.scrollLeft += event.deltaY;
+  },{passive:false});
+
+  let drag;
+  strip.addEventListener('pointerdown',event=>{
+    if (event.pointerType !== 'mouse' || event.button !== 0 || event.target.closest('a,button,#annotatable')) return;
+    drag = {id:event.pointerId, x:event.clientX, left:strip.scrollLeft, moved:false};
+  });
+  strip.addEventListener('pointermove',event=>{
+    if (!drag || event.pointerId !== drag.id) return;
+    if (event.buttons === 0) { drag = null; return; }
+    const delta = event.clientX-drag.x;
+    if (!drag.moved && Math.abs(delta) < 6) return;
+    if (!drag.moved) {
+      drag.moved = true;
+      strip.setPointerCapture(drag.id);
+      strip.classList.add('dragging');
+      window.getSelection()?.removeAllRanges();
+    }
+    strip.scrollLeft = drag.left-delta;
+  });
+  function endDrag() {
+    if (drag?.moved) {
+      strip.classList.remove('dragging');
+      strip.scrollTo({left:offset(cards[state.tab]),behavior:'smooth'});
+    }
+    drag = null;
+  }
+  strip.addEventListener('pointerup',endDrag);
+  strip.addEventListener('pointercancel',endDrag);
+
+}
+
+function bindAnnotations(state) {
+  const annotate = $('annotatable');
+  if (!annotate) return;
+  annotate.addEventListener('mouseup',()=>{
+    const selection = window.getSelection();
+    if (!selection || selection.isCollapsed || !selection.rangeCount) return;
+    const range = selection.getRangeAt(0);
+    if (!annotate.contains(range.startContainer) || !annotate.contains(range.endContainer)) return;
+    const mark = document.createElement('mark');
+    mark.append(range.extractContents());
+    range.insertNode(mark);
+    selection.removeAllRanges();
+    state.markup = annotate.innerHTML;
+    render();
+  });
+}
+
+let touchStart;
+stageView.addEventListener('touchstart',event=>{
+  if (event.target.closest('.rail,.documents,#annotatable,button,a') || event.touches.length !== 1) { touchStart = null; return; }
+  touchStart = {x:event.touches[0].clientX,y:event.touches[0].clientY};
+},{passive:true});
+stageView.addEventListener('touchend',event=>{
+  if (!touchStart) return;
+  const {clientX,clientY} = event.changedTouches[0];
+  const dx = clientX-touchStart.x, dy = clientY-touchStart.y;
+  touchStart = null;
+  if (Math.abs(dx) > 75 && Math.abs(dx) > Math.abs(dy)*1.7) go(index+(dx<0?1:-1));
+},{passive:true});
+render(true);
+</script>
+</body>
+</html>
