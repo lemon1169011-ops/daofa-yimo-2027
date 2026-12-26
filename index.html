@@ -185,8 +185,7 @@ article.cover { min-height:100%; display:grid; align-items:center; padding-top:1
 .paper-pages { display:flex; background:#fff; }
 .paper-pages figure { margin:0; flex:none; width:var(--paper-width); position:relative; border-right:1px solid #e4eaf3; }
 .paper-pages figure:first-child { border-left:1px solid #e4eaf3; }
-.paper-pages canvas { display:block; width:100%; height:auto; }
-.paper-pages figure:not(:has(canvas)) { aspect-ratio:.707; background:#f7f9fc; }
+.paper-pages img { display:block; width:100%; height:auto; background:#fff; }
 .paper-pages figcaption { padding:.3rem; text-align:center; color:var(--muted); font-size:.84rem; }
 .document-copy { width:clamp(340px,65vw,780px); padding:.3rem 1.2rem; border-left:1px solid #d8e0eb; }
 .document-copy p { margin:.7rem 0; line-height:1.55; font-size:clamp(1.1rem,1.7vw,1.75rem); }
@@ -553,42 +552,8 @@ const slides = [
   { title:'第二题 · 核对要点', step:2, kind:'practice', exercise:1, mode:'check' },
   { title:'问答与收课', step:null, kind:'close' }
 ];
-let pdfSource, paperPages;
-function loadPaper() {
-  if (paperPages) return paperPages;
-  pdfSource = new URL('./exam.pdf', document.baseURI);
-  paperPages = (async()=>{
-    const pdfjs = await import('./pdf.mjs');
-    pdfjs.GlobalWorkerOptions.workerSrc = new URL('./pdf-worker.mjs', document.baseURI).href;
-    const pdf = await pdfjs.getDocument({url:pdfSource.href,isEvalSupported:false}).promise;
-    const spreads = await Promise.all([pdf.getPage(1),pdf.getPage(2)]);
-    return Promise.all(spreads.flatMap(spread=>Array.from({length:3},async (_,column)=>{
-      const viewport = spread.getViewport({scale:1.65});
-      const pageWidth = viewport.width/3;
-      const canvas = document.createElement('canvas');
-      canvas.width = Math.ceil(pageWidth);
-      canvas.height = Math.ceil(viewport.height);
-      await spread.render({canvas,viewport,transform:[1,0,0,1,-column*pageWidth,0]}).promise;
-      return canvas;
-    })));
-  })();
-  return paperPages;
-}
-
 function bindDocuments(state) {
   const strip = panel.querySelector('.documents');
-  const link = $('originalPdf');
-  const error = $('paperError');
-  loadPaper().then(pages=>{
-    if (!strip.isConnected) return;
-    const placeholders = strip.querySelectorAll('figure');
-    pages.forEach((canvas,i)=>placeholders[i].prepend(canvas));
-  }).catch(()=>{
-    if (strip.isConnected) error.hidden = false;
-  });
-  if (!state.pdfUrl) state.pdfUrl = pdfSource.href;
-  link.href = state.pdfUrl;
-
   strip.scrollLeft = state.documentsX;
   strip.addEventListener('scroll',()=>{state.documentsX = strip.scrollLeft;},{passive:true});
   strip.addEventListener('wheel',event=>{
@@ -701,9 +666,8 @@ function policy(state) {
   return `<p class="hint">横向连续拖动，可从整份试卷滑到改革通知和试题评析。</p>
     <div class="documents" tabindex="0" role="region" aria-label="完整试卷、改革通知、试题评析">
       <section class="paper-document">
-        <header><h2>2026 年河南中考道德与法治试卷</h2><span>教用汇编 · 含参考答案</span> <a id="originalPdf" download="2026年河南中考道德与法治试卷（教用版）.pdf">下载原 PDF</a></header>
-        <div class="paper-pages">${Array.from({length:6},(_,i)=>`<figure aria-label="第 ${i+1} 页"><figcaption>第 ${i+1} 页</figcaption></figure>`).join('')}</div>
-        <p class="hint" id="paperError" hidden>浏览器无法内嵌显示试卷。可使用上方「下载原 PDF」打开完整版。</p>
+        <header><h2>2026 年河南中考道德与法治试卷</h2><span>教用汇编 · 含参考答案</span> <a href="./exam.pdf" target="_blank" rel="noopener noreferrer">查看原 PDF</a></header>
+        <div class="paper-pages">${Array.from({length:6},(_,i)=>`<figure aria-label="第 ${i+1} 页"><img src="./exam-page-${i+1}.jpg" alt="2026 年河南中考道德与法治试卷第 ${i+1} 页" width="967" height="1367" decoding="async" draggable="false"><figcaption>第 ${i+1} 页</figcaption></figure>`).join('')}</div>
       </section>
       <section class="document-copy"><h2>河南省教育厅中考命题改革通知</h2><p>《关于调整部分初中学业水平考试组织方式的通知》</p>
         <p>从 2027 年起，各学科依据 2022 年版义务教育课程标准命题，增强试题的<strong>探究性、开放性、综合性</strong>。减少机械训练类内容，重视在具体情境中运用知识分析和解决问题。</p>
@@ -825,7 +789,7 @@ panel.addEventListener('click',event=>{
   stageView.scrollTop = oldScroll;
   (panel.querySelector(focusSelector) ?? stageView).focus({preventScroll:true});
   if (['toggle','compare','demoNext'].includes(action)) {
-    const last = Array.from(panel.querySelectorAll('[data-reveal]')).at(-1);
+    const last = Array.from(panel.querySelectorAll('[data-reveal]')).slice(-1)[0];
     if (last && last.getBoundingClientRect().bottom > stageView.getBoundingClientRect().bottom) {
       last.scrollIntoView({block:'nearest'});
     }
